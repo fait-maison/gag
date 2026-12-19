@@ -1,0 +1,7 @@
+apiVersion: v2
+name: gag
+description: GAG (goutte-à-goutte) · progress and time tracker for the electronics roadmap that ends with an automated balcony watering system
+type: application
+version: 0.0.1
+appVersion: 'latest'
+icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4a7.svg

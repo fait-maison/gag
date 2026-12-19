@@ -1,0 +1,70 @@
+image:
+  repository: ghcr.io/fait-maison/gag
+  pullPolicy: IfNotPresent
+  # Overrides the image tag. Defaults to the chart's appVersion.
+  tag: ''
+
+imagePullSecrets: []
+
+nameOverride: ''
+fullnameOverride: ''
+
+# Timezone used to date sessions recorded with the timer
+timezone: Europe/Paris
+
+service:
+  type: ClusterIP
+  port: 80
+
+# The app saves everything to /data/state.json. One replica only: the state lives in one file,
+# and the Deployment uses the Recreate strategy so two pods never write it at once.
+persistence:
+  # Use an existing PVC (recommended: keep the data outside the chart's lifecycle)
+  existingClaim: ''
+  # Otherwise the chart creates one
+  storageClass: ''
+  size: 100Mi
+
+# The image is distroless and runs as uid 65532 on port 8080.
+# These defaults pass the Pod Security "restricted" profile.
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  fsGroup: 65532
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+# The app has no login of its own: put the ingress behind an authenticating proxy
+# (for example a Traefik forward-auth middleware).
+ingress:
+  enabled: false
+  className: ''
+  annotations: {}
+  hosts:
+    - host: gag.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 64Mi
+  requests:
+    cpu: 10m
+    memory: 16Mi
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}

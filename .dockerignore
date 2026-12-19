@@ -1,0 +1,6 @@
+.git
+.github
+helm
+data
+*.md
+mise.toml

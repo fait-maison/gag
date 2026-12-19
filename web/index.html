@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>GAG · roadmap tracker</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="masthead">
+        <p class="eyebrow">Fait maison · GAG · goutte-à-goutte</p>
+        <h1>From Ohm's law to a watered balcony</h1>
+        <p class="lede" id="lede">Loading…</p>
+      </header>
+
+      <p class="banner" id="banner" hidden></p>
+
+      <section class="stats" id="stats" aria-label="Progress"></section>
+
+      <section class="grid-2">
+        <article class="card timer" aria-labelledby="timer-h">
+          <h2 id="timer-h">Session timer</h2>
+          <p class="clock" id="clock">0:00:00</p>
+          <div class="row">
+            <label class="field">
+              <span>Phase</span>
+              <select id="timer-phase"></select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Notes for this session</span>
+            <input id="timer-notes" type="text" maxlength="2000" placeholder="What did you work on?" />
+          </label>
+          <div class="actions" id="timer-actions"></div>
+        </article>
+
+        <article class="card" aria-labelledby="log-h">
+          <h2 id="log-h">Log time manually</h2>
+          <form id="log-form" class="log-form">
+            <label class="field">
+              <span>Date</span>
+              <input name="date" type="date" required />
+            </label>
+            <div class="row">
+              <label class="field">
+                <span>Hours</span>
+                <input name="hours" type="number" min="0" max="24" step="1" value="1" inputmode="numeric" />
+              </label>
+              <label class="field">
+                <span>Minutes</span>
+                <input name="minutes" type="number" min="0" max="59" step="5" value="0" inputmode="numeric" />
+              </label>
+            </div>
+            <label class="field">
+              <span>Phase</span>
+              <select name="phase"></select>
+            </label>
+            <label class="field">
+              <span>Notes</span>
+              <input name="notes" type="text" maxlength="2000" />
+            </label>
+            <div class="actions">
+              <button type="submit" class="btn primary">Add session</button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <section class="card" aria-labelledby="weeks-h">
+        <div class="card-head">
+          <h2 id="weeks-h">Hours per week</h2>
+          <p class="muted" id="weeks-legend"></p>
+        </div>
+        <div class="weeks" id="weeks"></div>
+      </section>
+
+      <section aria-labelledby="phases-h">
+        <h2 id="phases-h" class="section-title">Roadmap</h2>
+        <div id="phases" class="phases"></div>
+      </section>
+
+      <section class="grid-2">
+        <article class="card" aria-labelledby="shop-h">
+          <div class="card-head">
+            <h2 id="shop-h">Shopping list</h2>
+            <p class="muted" id="shop-total"></p>
+          </div>
+          <ul class="checklist" id="shopping"></ul>
+        </article>
+
+        <article class="card" aria-labelledby="sessions-h">
+          <div class="card-head">
+            <h2 id="sessions-h">Session log</h2>
+            <p class="muted" id="sessions-count"></p>
+          </div>
+          <ul class="sessions" id="sessions"></ul>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
