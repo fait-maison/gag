@@ -1,4 +1,4 @@
-import { START, TOTAL_WEEKS, WEEKLY_GOAL_HOURS, PHASES, SHOPPING } from "./roadmap.js";
+import { START, TOTAL_WEEKS, WEEKLY_GOAL_HOURS, PHASES, SHOPPING, TOOLS, CHANNELS } from "./roadmap.js";
 
 const DAY = 24 * 60 * 60 * 1000;
 const PLANNED_HOURS = PHASES.reduce((n, p) => n + p.hours, 0);
@@ -393,6 +393,7 @@ function renderPhases() {
                   }),
                   h("span", {}, l.title),
                 ),
+                l.res ? resourceLinks(l.res) : null,
               ),
             ),
           ),
@@ -403,6 +404,41 @@ function renderPhases() {
       return details;
     }),
   );
+}
+
+// Links sit outside the checkbox label, so clicking one never ticks the lesson.
+function resourceLinks(res) {
+  return h(
+    "p",
+    { class: "res" },
+    ...res.map((r) =>
+      h(
+        "a",
+        {
+          class: `res-link ${r.kind}`,
+          href: r.url,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          title: `${r.kind === "video" ? "Video" : "Simulator"}: ${r.title} (${r.by})`,
+        },
+        h("span", { class: "res-icon", "aria-hidden": "true" }, r.kind === "video" ? "▶" : "⚡"),
+        h("span", {}, r.title),
+        h("span", { class: "res-by" }, r.by),
+      ),
+    ),
+  );
+}
+
+function renderTools() {
+  const item = (t) =>
+    h(
+      "li",
+      {},
+      h("a", { href: t.url, target: "_blank", rel: "noopener noreferrer" }, t.name),
+      h("span", { class: "muted small" }, t.what),
+    );
+  $("tools").replaceChildren(...TOOLS.map(item));
+  $("channels").replaceChildren(...CHANNELS.map(item));
 }
 
 function renderShopping() {
@@ -494,6 +530,7 @@ function setupForm() {
 }
 
 setupForm();
+renderTools();
 load();
 setInterval(tick, 1000);
 // Pick up changes made on another device.
