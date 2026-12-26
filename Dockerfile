@@ -1,5 +1,5 @@
 # Stage 1: build a static binary (the page is embedded in it)
-FROM golang:1.25-alpine AS builder
+FROM golang:1.27-alpine AS builder
 WORKDIR /src
 COPY go.mod ./
 RUN go mod download
